@@ -56,6 +56,9 @@ body > header h1 {
 }
 
 .pair article {
+  height: 34rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 1.5rem;
   border: 1px solid rgb(128 81 58 / 12%);
   border-radius: 0.65rem;
@@ -77,6 +80,57 @@ body > header h1 {
 
 .pair article p:last-child {
   margin-bottom: 0;
+}
+
+.annotation {
+  position: relative;
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.annotation::after {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 0.55rem);
+  left: 0;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.4rem;
+  color: #fffdf9;
+  background: #302b25;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 18%);
+  font: 0.85rem/1.4 system-ui, sans-serif;
+  text-align: center;
+  content: attr(data-tooltip);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+}
+
+.annotation::before {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 0.25rem);
+  left: 1rem;
+  border: 0.4rem solid transparent;
+  border-top-color: #302b25;
+  content: "";
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+}
+
+.annotation:hover::after,
+.annotation:focus::after,
+.annotation:hover::before,
+.annotation:focus::before {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .sources {
